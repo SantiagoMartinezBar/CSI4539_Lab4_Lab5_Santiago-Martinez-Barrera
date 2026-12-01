@@ -1,0 +1,1 @@
+alert tcp 192.168.60.0/24 any -> 10.9.0.0/24 !443 (msg:"LAB4 ouvertures TCP repetees vers un port hors politique"; flags:S,CE; detection_filter:track by_src,count 5,seconds 10; sid:1000001; rev:1;)

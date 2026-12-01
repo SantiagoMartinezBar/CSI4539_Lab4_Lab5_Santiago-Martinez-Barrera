@@ -1,0 +1,11 @@
+*filter
+-F FORWARD
+-P FORWARD DROP
+# P3 : suivi de session entre les deux zones.
+-A FORWARD -i @INTERNE@ -o @EXTERNE@ -s 192.168.60.0/24 -d 10.9.0.0/24 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A FORWARD -i @EXTERNE@ -o @INTERNE@ -s 10.9.0.0/24 -d 192.168.60.0/24 -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+# P2 : nouvelle ouverture du service HTTPS depuis l'interne.
+-A FORWARD -i @INTERNE@ -o @EXTERNE@ -s 192.168.60.0/24 -d 10.9.0.0/24 -p tcp --dport 443 --syn -m conntrack --ctstate NEW -j ACCEPT
+# P4 puis P1 : tracer les refus, puis appliquer la politique DROP.
+-A FORWARD -j LOG --log-prefix "L4 P1 DROP "
+COMMIT
