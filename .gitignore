@@ -1,2 +1,6 @@
 /spark/obj/
 /spark/bin/
+/moniteur/obj/
+/moniteur/bin/
+/traces-windows/
+/traces-linux/

@@ -1,0 +1,13 @@
+project Moniteur is
+   for Languages use ("Ada", "C");
+   for Source_Dirs use ("src", "../spark", "reference", "banc");
+   for Excluded_Source_Files use ("test_decision.adb");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+   for Main use ("demo.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnat2022", "-gnata");
+      for Default_Switches ("C") use ("-std=c11", "-I" & Moniteur'Project_Dir & "reference", "-Wall", "-Wextra", "-Werror");
+   end Compiler;
+end Moniteur;
