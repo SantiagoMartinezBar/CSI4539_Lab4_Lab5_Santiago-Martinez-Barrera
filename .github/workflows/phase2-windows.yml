@@ -1,0 +1,53 @@
+name: Phase 2 — GNAT Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'moniteur/**'
+      - 'spark/**'
+      - '.github/workflows/phase2-windows.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les outils GNAT FSF vérifiés
+        shell: pwsh
+        run: |
+          $racine = Join-Path $env:RUNNER_TEMP "spark-phase2"
+          New-Item -ItemType Directory -Path $racine | Out-Null
+          $depot = "https://github.com/alire-project/GNAT-FSF-builds/releases/download"
+          $outils = @(
+            @{ Release = "gnat-15.1.0-2"; Fichier = "gnat-x86_64-windows64-15.1.0-2"; Hash = "85aa16320417276e0e1050a91830d31b4e1ad8adfc766a568150d9258c3bded4" },
+            @{ Release = "gprbuild-25.0.0-1"; Fichier = "gprbuild-x86_64-windows64-25.0.0-1"; Hash = "1bcdf5e81854baaa293a0661a56b0d842c94c0d3975d7ab4a025e6939a98316a" },
+            @{ Release = "gnatprove-15.1.0-1"; Fichier = "gnatprove-x86_64-windows64-15.1.0-1"; Hash = "e4a7aacd1d06449da4f1558492c77b1746d0dcf74c0909b18ba46e7fbe95a73e" }
+          )
+          foreach ($outil in $outils) {
+            $archive = Join-Path $racine "$($outil.Fichier).tar.gz"
+            curl.exe --fail --location --retry 3 --output $archive "$depot/$($outil.Release)/$($outil.Fichier).tar.gz"
+            if ($LASTEXITCODE -ne 0) { throw "Échec du téléchargement de $($outil.Release)" }
+            if ((Get-FileHash -Algorithm SHA256 $archive).Hash -ne $outil.Hash) { throw "SHA256 invalide pour $($outil.Release)" }
+            tar.exe -xzf $archive -C $racine
+            if ($LASTEXITCODE -ne 0) { throw "Échec de l'extraction de $($outil.Release)" }
+            $bin = Join-Path $racine "$($outil.Fichier)/bin"
+            if (!(Test-Path -PathType Container $bin)) { throw "Répertoire attendu absent: $bin" }
+            $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          }
+      - name: Valider la construction, le banc et la preuve
+        run: python moniteur/banc/valider.py traces-windows
+      - name: Conserver les traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase2-windows
+          path: traces-windows/
