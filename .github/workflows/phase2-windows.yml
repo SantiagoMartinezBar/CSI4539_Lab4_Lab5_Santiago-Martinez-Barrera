@@ -29,7 +29,7 @@ jobs:
           $depot = "https://github.com/alire-project/GNAT-FSF-builds/releases/download"
           $outils = @(
             @{ Release = "gnat-15.1.0-2"; Fichier = "gnat-x86_64-windows64-15.1.0-2"; Hash = "85aa16320417276e0e1050a91830d31b4e1ad8adfc766a568150d9258c3bded4" },
-            @{ Release = "gprbuild-25.0.0-1"; Fichier = "gprbuild-x86_64-windows64-25.0.0-1"; Hash = "1bcdf5e81854baaa293a0661a56b0d842c94c0d3975d7ab4a025e6939a98316a" },
+            @{ Release = "gprbuild-26.0.0-1"; Fichier = "gprbuild-x86_64-windows64-26.0.0-1"; Hash = "68a6817f712810ff154653b0bf95d8cef5d23117f90fb8d89b3d22d0de560826" },
             @{ Release = "gnatprove-15.1.0-1"; Fichier = "gnatprove-x86_64-windows64-15.1.0-1"; Hash = "e4a7aacd1d06449da4f1558492c77b1746d0dcf74c0909b18ba46e7fbe95a73e" }
           )
           foreach ($outil in $outils) {
@@ -52,7 +52,7 @@ jobs:
           if ($code -ne 0) {
             $fichier = Get-ChildItem traces-windows -Filter '*.txt' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
             if ($fichier) {
-              $extrait = (Get-Content $fichier.FullName -Tail 14) -join '%0A'
+              $extrait = (Get-Content $fichier.FullName -Tail 40) -join '%0A'
               Write-Output "::error title=$($fichier.Name)::$extrait"
             }
             exit $code
