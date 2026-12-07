@@ -39,7 +39,7 @@ if __name__ == "__main__":
     (trace / "plateforme.txt").write_text(
         f"{platform.platform()}\nPython {platform.python_version()}\n", encoding="utf-8"
     )
-    for outil in ("gprbuild", "gcc", "gnatprove"):
+    for outil in ("gprbuild", "gnatls", "gnatprove"):
         lancer(trace, f"{outil}-version.txt", [outil, "--version"])
     lancer(trace, "build.txt", ["gprbuild", "-p", "-P", PROJET])
     lancer(trace, "tests.txt", [sys.executable, "moniteur/banc/test_moniteur.py"])

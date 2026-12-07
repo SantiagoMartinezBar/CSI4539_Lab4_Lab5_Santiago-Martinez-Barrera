@@ -44,7 +44,24 @@ jobs:
             $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           }
       - name: Valider la construction, le banc et la preuve
-        run: python moniteur/banc/valider.py traces-windows
+        shell: pwsh
+        run: |
+          $env:PYTHONIOENCODING = "utf-8"
+          python moniteur/banc/valider.py traces-windows
+          $code = $LASTEXITCODE
+          if ($code -ne 0) {
+            $fichier = Get-ChildItem traces-windows -Filter '*.txt' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+            if ($fichier) {
+              $extrait = (Get-Content $fichier.FullName -Tail 14) -join '%0A'
+              Write-Output "::error title=$($fichier.Name)::$extrait"
+            }
+            exit $code
+          }
+          $essais = (Select-String 'opérations concordantes' traces-windows/tests.txt).Line -join ' | '
+          $total = (Select-String '^Total ' traces-windows/prove-rapport.txt).Line.Trim()
+          $flow = (Get-Content traces-windows/flow.txt -Tail 1)
+          $prove = (Get-Content traces-windows/prove.txt -Tail 1)
+          Write-Output "::notice title=Validation Windows::$essais | $total | flow $flow | prove $prove"
       - name: Conserver les traces
         if: always()
         uses: actions/upload-artifact@v4
