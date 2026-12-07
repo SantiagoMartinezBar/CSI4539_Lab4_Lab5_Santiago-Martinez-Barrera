@@ -1,4 +1,4 @@
-name: Phase 2 — GNAT Windows
+name: Phase 2 - GNAT Windows
 
 on:
   workflow_dispatch:
