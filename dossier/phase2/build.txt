@@ -1,0 +1,21 @@
+> gprbuild -p -P moniteur/moniteur.gpr
+Setup
+   [mkdir]        object directory for project Moniteur
+   [mkdir]        exec directory for project Moniteur
+Compile
+   [Ada]          demo.adb
+   [C]            banc.c
+   [C]            modele_c.c
+   [Ada]          pont.adb
+   [Ada]          moniteur.adb
+   [Ada]          input_validator.adb
+   [Ada]          politique.adb
+Bind
+   [gprbind]      demo.bexch
+   [Ada]          demo.ali
+Link
+   [archive]      libmoniteur.a
+   [index]        libmoniteur.a
+   [link]         demo.adb
+
+Sortie : 0 | Durée : 0.617 s

@@ -1,0 +1,7 @@
+Exécution Windows GitHub Actions : https://github.com/SantiagoMartinezBar/CSI4539_Lab4_Lab5_Santiago-Martinez-Barrera/actions/runs/47912505179
+Révision testée : e29f1a6
+Résultat du job : success. Construction Ada/C, banc, flow et prove réussis.
+GNAT 15.1.0-2, GPRbuild 26.0.0-1, GNATprove 15.1.0-1 (archives GNAT FSF).
+Annotation publiée par le job :
+Initialisation, rôles et deux instances: 28 opérations concordantes | Corpus inerte: 67 opérations concordantes | Débit glissant, horloge et isolation: 38 opérations concordantes | Saturation et ordre FIFO: 521 opérations concordantes | Total                            55    23 (42%)                     32 (58%)           .          . | flow Sortie : 0 | Durée : 1.562 s | prove Sortie : 0 | Durée : 8.875 s
+Artefact complet : phase2-windows (16101378177).

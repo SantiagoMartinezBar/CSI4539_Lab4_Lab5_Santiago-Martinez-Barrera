@@ -1,0 +1,58 @@
+=========================
+Summary of SPARK analysis
+=========================
+
+---------------------------------------------------------------------------------------------------
+SPARK Analysis results        Total        Flow                      Provers   Justified   Unproved
+---------------------------------------------------------------------------------------------------
+Data Dependencies                 2           2                            .           .          .
+Flow Dependencies                 2           2                            .           .          .
+Initialization                    9           9                            .           .          .
+Non-Aliasing                      .           .                            .           .          .
+Run-time Checks                  21           .    21 (CVC5 96%, Trivial 4%)           .          .
+Assertions                        .           .                            .           .          .
+Functional Contracts             11           .    11 (CVC5 93%, Trivial 7%)           .          .
+LSP Verification                  .           .                            .           .          .
+Termination                      10          10                            .           .          .
+Concurrency                       .           .                            .           .          .
+---------------------------------------------------------------------------------------------------
+Total                            55    23 (42%)                     32 (58%)           .          .
+
+
+max steps used for successful proof: 86
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 3 units
+in unit input_validator, 6 subprograms and packages out of 6 analyzed
+  Input_Validator at input_validator.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Input_Validator.Allowed_Characterpredicate at input_validator.ads:9 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Input_Validator.Copy_Valid at input_validator.ads:22 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (11 checks)
+  Input_Validator.Is_Allowed at input_validator.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Input_Validator.Meets_Policy at input_validator.ads:18 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Input_Validator.Validate at input_validator.ads:32 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+in unit moniteur, 13 subprograms and packages out of 13 analyzed
+  Moniteur at moniteur.ads:4 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Moniteur.Decide at moniteur.adb:16 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Moniteur.Element at moniteur.ads:21 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Moniteur.Enregistrer at moniteur.adb:50 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+  Moniteur.Etat at moniteur.ads:69 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Moniteur.Horloge_Valide at moniteur.ads:25 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Moniteur.Initialiser at moniteur.ads:33 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Moniteur.Permission at moniteur.ads:28 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Moniteur.Premiere at moniteur.ads:24 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Moniteur.Quota_Atteint at moniteur.ads:26 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  Moniteur.Retirer at moniteur.ads:48 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  Moniteur.Taille at moniteur.ads:20 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Moniteur.Traiter at moniteur.ads:36 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (4 checks)
+in unit politique, 2 subprograms and packages out of 2 analyzed
+  Politique at politique.ads:1 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Politique.Autorise at politique.ads:16 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)

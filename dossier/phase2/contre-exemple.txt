@@ -1,0 +1,45 @@
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+moniteur.adb:16:13: info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+moniteur.adb:17:19: info: postcondition proved
+moniteur.adb:20:07: info: initialization of "V" proved
+moniteur.adb:51:42: info: initialization of "Ecrase" proved
+moniteur.adb:56:17: info: precondition proved
+
+moniteur.adb:56:17: high: postcondition might fail, cannot prove Element (S, Taille (S)) = E
+   56 |       and then Element (S, Taille (S)) = E
+      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+  e.g. when E = (Pour_Client => 0, Avec_Role => Operateur, A => 1, Decision => Invalide)
+        and S.Traces(128).Pour_Client = 1
+        and S.Traces(128).Avec_Role = Operateur
+        and S.Traces(128).A = 1
+        and S.Traces(128).Decision = Invalide
+        and S.Tete = 129
+moniteur.adb:56:29: info: range check proved
+moniteur.adb:64:43: info: range check proved
+moniteur.adb:65:31: info: range check proved
+moniteur.adb:86:37: info: range check proved
+moniteur.adb:101:31: info: range check proved
+moniteur.ads:20:13: info: implicit aspect Always_Terminates on "Taille" has been proved, subprogram will terminate
+moniteur.ads:21:13: info: implicit aspect Always_Terminates on "Element" has been proved, subprogram will terminate
+moniteur.ads:24:13: info: implicit aspect Always_Terminates on "Premiere" has been proved, subprogram will terminate
+moniteur.ads:25:13: info: implicit aspect Always_Terminates on "Horloge_Valide" has been proved, subprogram will terminate
+moniteur.ads:26:13: info: implicit aspect Always_Terminates on "Quota_Atteint" has been proved, subprogram will terminate
+moniteur.ads:28:13: info: implicit aspect Always_Terminates on "Permission" has been proved, subprogram will terminate
+moniteur.ads:33:27: info: initialization of "S" proved
+moniteur.ads:34:19: info: postcondition proved
+moniteur.ads:38:25: info: initialization of "Decision" proved
+moniteur.ads:38:49: info: initialization of "Ecrase" proved
+moniteur.ads:40:08: info: postcondition proved
+moniteur.ads:46:17: info: precondition proved
+moniteur.ads:46:29: info: range check proved
+moniteur.ads:48:40: info: initialization of "Trouve" proved
+moniteur.ads:48:62: info: initialization of "E" proved
+moniteur.ads:50:08: info: postcondition proved
+moniteur.ads:80:44: info: range check proved
+moniteur.ads:87:18: info: overflow check proved
+Summary logged in /src/moniteur/obj/gnatprove/gnatprove.out
+gnatprove: unproved check messages considered as errors
+
+Sortie du mutant : 1

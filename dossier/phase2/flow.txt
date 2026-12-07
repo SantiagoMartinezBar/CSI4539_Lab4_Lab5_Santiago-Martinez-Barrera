@@ -1,0 +1,30 @@
+> gnatprove -P moniteur/moniteur.gpr -u moniteur.adb -u input_validator.adb -u politique.adb --mode=flow --level=2 --report=all --checks-as-errors=on
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: analysis of data and information flow ...
+moniteur.adb:16:13: info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+moniteur.adb:20:07: info: initialization of "V" proved
+moniteur.adb:51:42: info: initialization of "Ecrase" proved
+moniteur.ads:20:13: info: implicit aspect Always_Terminates on "Taille" has been proved, subprogram will terminate
+moniteur.ads:21:13: info: implicit aspect Always_Terminates on "Element" has been proved, subprogram will terminate
+moniteur.ads:24:13: info: implicit aspect Always_Terminates on "Premiere" has been proved, subprogram will terminate
+moniteur.ads:25:13: info: implicit aspect Always_Terminates on "Horloge_Valide" has been proved, subprogram will terminate
+moniteur.ads:26:13: info: implicit aspect Always_Terminates on "Quota_Atteint" has been proved, subprogram will terminate
+moniteur.ads:28:13: info: implicit aspect Always_Terminates on "Permission" has been proved, subprogram will terminate
+moniteur.ads:33:27: info: initialization of "S" proved
+moniteur.ads:38:25: info: initialization of "Decision" proved
+moniteur.ads:38:49: info: initialization of "Ecrase" proved
+moniteur.ads:48:40: info: initialization of "Trouve" proved
+moniteur.ads:48:62: info: initialization of "E" proved
+input_validator.ads:6:13: info: implicit aspect Always_Terminates on "Is_Allowed" has been proved, subprogram will terminate
+input_validator.ads:18:13: info: implicit aspect Always_Terminates on "Meets_Policy" has been proved, subprogram will terminate
+input_validator.ads:22:42: info: initialization of "Result" proved
+input_validator.ads:23:11: info: data dependencies proved
+input_validator.ads:24:11: info: flow dependencies proved
+input_validator.ads:32:40: info: initialization of "Result" proved
+input_validator.ads:33:11: info: data dependencies proved
+input_validator.ads:34:11: info: flow dependencies proved
+politique.ads:16:13: info: implicit aspect Always_Terminates on "Autorise" has been proved, subprogram will terminate
+Summary logged in /src/moniteur/obj/gnatprove/gnatprove.out
+
+Sortie : 0 | Durée : 0.555 s

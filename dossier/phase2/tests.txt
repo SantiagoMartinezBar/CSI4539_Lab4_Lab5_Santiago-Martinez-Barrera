@@ -1,0 +1,40 @@
+> /usr/bin/python3 moniteur/banc/test_moniteur.py
+Initialisation, rôles et deux instances: 28 opérations concordantes
+  Refus et audit attendus: Lab2/01-short.txt (12 octets, verdict 2)
+  Refus et audit attendus: Lab2/02-format-markers.txt (17 octets, verdict 1)
+  Refus et audit attendus: Lab2/03-boundary-99.txt (99 octets, verdict 2)
+  Refus et audit attendus: Lab2/04-boundary-100.txt (100 octets, verdict 2)
+  Refus et audit attendus: Lab2/05-overflow-101.txt (101 octets, verdict 2)
+  Refus et audit attendus: Lab2/06-overflow-160.txt (160 octets, verdict 2)
+  Refus et audit attendus: Lab2/07-overflow-200.txt (200 octets, verdict 2)
+  Refus et audit attendus: Lab2/08-overflow-517.txt (517 octets, verdict 1)
+  Refus et audit attendus: commande inconnue (6 octets, verdict 2)
+  Refus et audit attendus: option inconnue (10 octets, verdict 2)
+  Refus et audit attendus: option suffixe (17 octets, verdict 2)
+  Refus et audit attendus: casse modifiée (6 octets, verdict 2)
+  Refus et audit attendus: ports P2 hors politique 442 (13 octets, verdict 2)
+  Refus et audit attendus: ports P2 hors politique 444 (13 octets, verdict 2)
+  Refus et audit attendus: protocole P2 interdit (13 octets, verdict 2)
+  Refus et audit attendus: état P3 interdit (14 octets, verdict 2)
+  Refus et audit attendus: zone P1 hors banc (13 octets, verdict 2)
+  Refus et audit attendus: borne 255 (255 octets, verdict 2)
+  Refus et audit attendus: borne 256 (256 octets, verdict 2)
+  Refus et audit attendus: vide (0 octets, verdict 1)
+  Refus et audit attendus: borne 257 (257 octets, verdict 1)
+  Refus et audit attendus: transport 4096 (4096 octets, verdict 1)
+  Refus et audit attendus: NUL (7 octets, verdict 1)
+  Refus et audit attendus: contrôle (7 octets, verdict 1)
+  Refus et audit attendus: tabulation (7 octets, verdict 1)
+  Refus et audit attendus: fin de ligne (7 octets, verdict 1)
+  Refus et audit attendus: retour chariot (7 octets, verdict 1)
+  Refus et audit attendus: espace initial (7 octets, verdict 1)
+  Refus et audit attendus: espace final (7 octets, verdict 1)
+  Refus et audit attendus: UTF-8 (5 octets, verdict 1)
+  Refus et audit attendus: octet haut (1 octets, verdict 1)
+  Refus et audit attendus: séparateur refusé (13 octets, verdict 1)
+  Refus et audit attendus: guillemet refusé (7 octets, verdict 1)
+Corpus inerte: 67 opérations concordantes
+Débit glissant, horloge et isolation: 38 opérations concordantes
+Saturation et ordre FIFO: 521 opérations concordantes
+
+Sortie : 0 | Durée : 0.056 s

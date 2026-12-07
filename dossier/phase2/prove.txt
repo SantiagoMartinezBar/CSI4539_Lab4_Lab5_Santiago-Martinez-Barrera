@@ -1,0 +1,61 @@
+> gnatprove -P moniteur/moniteur.gpr -u moniteur.adb -u input_validator.adb -u politique.adb --mode=prove --level=2 --report=all --checks-as-errors=on
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+moniteur.adb:16:13: info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+moniteur.adb:17:19: info: postcondition proved
+moniteur.adb:20:07: info: initialization of "V" proved
+moniteur.adb:51:42: info: initialization of "Ecrase" proved
+moniteur.adb:53:08: info: postcondition proved
+moniteur.adb:56:17: info: precondition proved
+moniteur.adb:56:29: info: range check proved
+moniteur.adb:64:43: info: range check proved
+moniteur.adb:65:31: info: range check proved
+moniteur.adb:86:37: info: range check proved
+moniteur.adb:101:31: info: range check proved
+moniteur.ads:20:13: info: implicit aspect Always_Terminates on "Taille" has been proved, subprogram will terminate
+moniteur.ads:21:13: info: implicit aspect Always_Terminates on "Element" has been proved, subprogram will terminate
+moniteur.ads:24:13: info: implicit aspect Always_Terminates on "Premiere" has been proved, subprogram will terminate
+moniteur.ads:25:13: info: implicit aspect Always_Terminates on "Horloge_Valide" has been proved, subprogram will terminate
+moniteur.ads:26:13: info: implicit aspect Always_Terminates on "Quota_Atteint" has been proved, subprogram will terminate
+moniteur.ads:28:13: info: implicit aspect Always_Terminates on "Permission" has been proved, subprogram will terminate
+moniteur.ads:33:27: info: initialization of "S" proved
+moniteur.ads:34:19: info: postcondition proved
+moniteur.ads:38:25: info: initialization of "Decision" proved
+moniteur.ads:38:49: info: initialization of "Ecrase" proved
+moniteur.ads:40:08: info: postcondition proved
+moniteur.ads:46:17: info: precondition proved
+moniteur.ads:46:29: info: range check proved
+moniteur.ads:48:40: info: initialization of "Trouve" proved
+moniteur.ads:48:62: info: initialization of "E" proved
+moniteur.ads:50:08: info: postcondition proved
+moniteur.ads:80:44: info: range check proved
+moniteur.ads:87:18: info: overflow check proved
+input_validator.adb:4:51: info: range check proved
+input_validator.adb:6:13: info: range check proved
+input_validator.adb:6:20: info: index check proved
+input_validator.adb:6:31: info: index check proved
+input_validator.adb:6:40: info: length check proved
+input_validator.adb:6:43: info: length check proved
+input_validator.adb:12:10: info: precondition proved
+input_validator.ads:6:13: info: implicit aspect Always_Terminates on "Is_Allowed" has been proved, subprogram will terminate
+input_validator.ads:18:13: info: implicit aspect Always_Terminates on "Meets_Policy" has been proved, subprogram will terminate
+input_validator.ads:22:42: info: initialization of "Result" proved
+input_validator.ads:23:11: info: data dependencies proved
+input_validator.ads:24:11: info: flow dependencies proved
+input_validator.ads:26:19: info: postcondition proved
+input_validator.ads:27:43: info: range check proved
+input_validator.ads:28:28: info: range check proved
+input_validator.ads:30:50: info: index check proved
+input_validator.ads:32:40: info: initialization of "Result" proved
+input_validator.ads:33:11: info: data dependencies proved
+input_validator.ads:34:11: info: flow dependencies proved
+input_validator.ads:35:19: info: postcondition proved
+input_validator.ads:38:39: info: range check proved
+input_validator.ads:39:33: info: range check proved
+input_validator.ads:41:55: info: index check proved
+politique.ads:16:13: info: implicit aspect Always_Terminates on "Autorise" has been proved, subprogram will terminate
+politique.ads:18:08: info: postcondition proved
+Summary logged in /src/moniteur/obj/gnatprove/gnatprove.out
+
+Sortie : 0 | Durée : 9.015 s

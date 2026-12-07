@@ -1,0 +1,11 @@
+--- corrige/moniteur.adb
++++ mutant/moniteur.adb
+@@ -59,7 +59,7 @@
+       Ecrase := S.Nombre = Capacite;
+       if Ecrase then
+          S.Traces (S.Tete) := E;
+-         S.Tete := S.Tete + 1;
++         null;
+       else
+          S.Traces (S.Tete + Index_Audit (S.Nombre)) := E;
+          S.Nombre := S.Nombre + 1;
